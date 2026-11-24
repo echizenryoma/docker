@@ -2,6 +2,7 @@ FROM golang:alpine AS builder
 WORKDIR /app
 
 ARG DERP_VERSION=latest
+RUN apk add git
 RUN go install tailscale.com/cmd/derper@${DERP_VERSION}
 
 FROM alpine
