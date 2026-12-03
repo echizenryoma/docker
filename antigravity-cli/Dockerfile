@@ -9,13 +9,11 @@ RUN apt-get update \
 
 FROM debian:bookworm-slim AS mcp-builder
 
-ARG GREPTIMEDB_MCP_VERSION=0.6.2
-
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates python3-venv \
     && rm -rf /var/lib/apt/lists/* \
     && python3 -m venv /opt/greptimedb-mcp \
-    && /opt/greptimedb-mcp/bin/pip install --no-cache-dir "greptimedb-mcp-server==${GREPTIMEDB_MCP_VERSION}"
+    && /opt/greptimedb-mcp/bin/pip install --no-cache-dir greptimedb-mcp-server
 
 FROM debian:bookworm-slim
 
